@@ -136,3 +136,26 @@ document.documentElement.classList.add('js');
  var k=0,io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.style.setProperty('--d',(k++%4)*.09+'s');x.target.classList.add('in');io.unobserve(x.target)}});k=0},{threshold:.12});
  rv.forEach(function(e){io.observe(e)});
 })();
+
+(function(){
+ document.querySelectorAll('.head').forEach(function(b){
+  b.addEventListener('click',function(){
+   var o=b.getAttribute('aria-expanded')==='true',d=document.getElementById(b.getAttribute('aria-controls'));
+   b.setAttribute('aria-expanded',o?'false':'true');d.hidden=o;
+   if(!o)setTimeout(function(){window.dispatchEvent(new Event('resize'))},60);
+  });
+ });
+})();
+(function(){
+ var v=[].slice.call(document.querySelectorAll('.vid'));
+ function stop(x){var m=x.querySelector('video');m.pause();x.classList.remove('on')}
+ v.forEach(function(x){
+  x.addEventListener('click',function(e){
+   if(x.classList.contains('on'))return;
+   v.forEach(function(o){if(o!==x)stop(o)});
+   x.classList.add('on');var m=x.querySelector('video');m.currentTime=0;var p=m.play();if(p&&p.catch)p.catch(function(){});
+  });
+ });
+ document.querySelectorAll('.head').forEach(function(b){b.addEventListener('click',function(){v.forEach(stop)})});
+ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('nav a');if(a)v.forEach(stop)});
+})();
