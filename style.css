@@ -392,3 +392,92 @@ body[data-page^="vystava-"] .logo .photo{display:none}
  .mason{column-count:1}
  .jg figure:nth-child(n){flex-basis:calc(var(--ar)*var(--rh))}
 }
+
+/* ================= exhibition page – calmer, smaller type, more space ================= */
+.xp{--xg:clamp(56px,8vw,112px)}
+.xnav>*{min-height:52px;font-size:11px;letter-spacing:.12em}
+.xnav{gap:clamp(20px,2.6vw,36px)}
+
+/* hero */
+.xhero{min-height:min(78vh,780px)}
+.xhero-bg img{animation:none}
+.xhero-main{padding:clamp(44px,6vw,88px) var(--pad) clamp(32px,4vw,56px);gap:clamp(24px,5vw,80px)}
+.xhero-t h1{margin-top:clamp(18px,2.4vw,28px);font-size:clamp(32px,5vw,72px);line-height:1.04;letter-spacing:-.03em}
+.xhero-t .xsub{margin-top:clamp(16px,2vw,24px);max-width:44ch;font-size:clamp(13px,1.05vw,15px);line-height:1.75}
+.xhero-p img{width:clamp(180px,18vw,290px)}
+.when .dates{font-size:11px;letter-spacing:.1em}
+.xmeta{grid-template-columns:repeat(3,minmax(0,1fr))}
+.xmeta>div{padding:20px 24px 28px 0}
+.xmeta dt,.xfacts dt{font-size:10px;letter-spacing:.16em}
+.xmeta dd{margin-top:8px;font-size:clamp(14px,1.1vw,16px);font-weight:600;line-height:1.5}
+
+/* sections */
+.xs{padding:var(--xg) var(--pad)}
+.xs-views,.xs-opening{padding-left:0;padding-right:0}
+.xs-head{margin-bottom:clamp(24px,3.4vw,44px)}
+.xn{margin-bottom:12px;font-size:10px;letter-spacing:.16em}
+.xt{font-size:clamp(26px,3.3vw,44px);letter-spacing:-.025em;line-height:1.1}
+.xsub2{font-size:11px;letter-spacing:.14em}
+.xl-t{font-size:clamp(20px,2vw,28px);letter-spacing:-.02em}
+.xs-in{grid-template-columns:minmax(160px,24%) minmax(0,1fr);gap:clamp(28px,6vw,96px)}
+.xlead{font-size:clamp(19px,1.9vw,27px);font-weight:500;line-height:1.5;letter-spacing:-.015em;max-width:30em;margin-bottom:clamp(22px,2.6vw,34px)}
+.xtext{font-size:15px;line-height:1.9;max-width:60ch;color:#333;margin-bottom:1.3em}
+.xtext:last-child{margin-bottom:0}
+
+/* videos */
+@media(min-width:821px){.xv:nth-child(even){margin-top:0}}
+.xv figcaption{margin-top:14px;font-size:10px;letter-spacing:.14em}
+
+/* paintings */
+.mason .no{font-size:10px}
+
+/* artists */
+.xa-p{padding-top:clamp(28px,3.4vw,48px)}
+.xa-p h3{margin-bottom:clamp(18px,2vw,28px);font-size:clamp(22px,2.3vw,32px);letter-spacing:-.025em;line-height:1.15;text-transform:none}
+.xa-p p{font-size:15px;line-height:1.9;color:#333;max-width:52ch;margin-bottom:1.2em}
+.xa-p p.sale{color:var(--ink);font-size:12px;font-weight:600;padding:14px 18px}
+
+/* info */
+.xfacts dd{margin-top:8px;font-size:clamp(15px,1.3vw,18px);font-weight:600;line-height:1.5;letter-spacing:0}
+.xfacts>div{padding:20px 0 26px}
+.xnote{margin-top:clamp(24px,3vw,40px);padding:18px 22px;font-size:13px;line-height:1.8}
+.xlinks{margin-top:clamp(22px,2.6vw,32px);gap:12px 32px}
+.xlinks a{font-size:12px}
+.xall{margin-top:clamp(48px,7vw,96px);font-size:clamp(16px,1.6vw,20px);font-weight:600;letter-spacing:-.01em}
+.xall svg{width:32px}
+
+/* ---- mobile ---- */
+@media(max-width:820px){
+ .xp{--xg:56px}
+ .xnav{gap:22px}
+ .xnav>*{min-height:48px;font-size:11px}
+ .xnav .xback{margin-right:4px;padding-right:20px}
+ .xhero-bg::after{background:linear-gradient(0deg,rgba(0,0,0,.92) 0,rgba(0,0,0,.62) 100%)}
+ .xhero-main{grid-template-columns:1fr;gap:28px;padding:32px var(--pad) 12px}
+ .xhero-p img{width:44%;max-width:200px}
+ .xhero-t h1{font-size:clamp(30px,9.4vw,44px);line-height:1.06}
+ .xhero-t .xsub{font-size:14px;line-height:1.7}
+ .xmeta{grid-template-columns:1fr;margin:8px var(--pad) 0}
+ .xmeta>div{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:14px 0;border-top:1px solid rgba(255,255,255,.18)}
+ .xmeta>div:first-child{border-top:0}
+ .xmeta dd{margin:0;font-size:14px;text-align:right}
+ .xs-in{grid-template-columns:1fr;gap:20px}
+ .xl-t{font-size:22px}
+ .xt{font-size:clamp(26px,7.4vw,32px)}
+ .xlead{font-size:19px;line-height:1.5}
+ .xtext{font-size:15px;line-height:1.85}
+ .jg{--rh:clamp(150px,40vw,230px);--g:6px}
+ .xvs{grid-auto-columns:64vw;gap:12px}
+ .xv figcaption{font-size:10px}
+ .mason{column-count:2;column-gap:10px}
+ .mason figure{margin-bottom:10px}
+ .xa-p h3{font-size:24px}
+ .xa-p p{font-size:15px;line-height:1.85}
+ .xa-p p.sale{font-size:13px;padding:14px 16px}
+ .xfacts dd{font-size:16px}
+ .xnote{font-size:14px;padding:16px 18px}
+ .xlinks{flex-direction:column;gap:2px}
+ .xlinks a{width:fit-content;font-size:14px;padding:10px 0}
+ .xall{font-size:17px;margin-top:48px}
+}
+@media(max-width:480px){.mason{column-count:2}}
