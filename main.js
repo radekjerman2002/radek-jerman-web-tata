@@ -1,5 +1,6 @@
+document.documentElement.classList.add('js');
 (function(){
- var T={obrazy:['Radek Jerman – Obrazy','Radek Jerman – Works'],'o-mne':['Radek Jerman – O mně','Radek Jerman – About'],kontakt:['Radek Jerman – Kontakt','Radek Jerman – Contact']};
+ var T={obrazy:['Radek Jerman – Obrazy','Radek Jerman – Works'],vystavy:['Radek Jerman – Výstavy','Radek Jerman – Exhibitions'],'o-mne':['Radek Jerman – O mně','Radek Jerman – About'],kontakt:['Radek Jerman – Kontakt','Radek Jerman – Contact']};
  var btns=document.querySelectorAll('.lang button'),lang='en',page='obrazy';
  function render(){
   document.documentElement.lang=lang;
@@ -61,7 +62,10 @@
   if(Math.abs(dx)>50){moved=true;show(cur+(dx<0?1:-1));e.preventDefault()}
  });
  lb.addEventListener('click',function(e){if(moved){moved=false;e.stopImmediatePropagation()}},true);
- works.forEach(function(w,i){w.addEventListener('click',function(){if(w.querySelector('img'))open(i)})});
+ var gw=works;
+ works.forEach(function(w,i){w.addEventListener('click',function(){if(w.querySelector('img')){works=gw;open(i)}})});
+ var ep=[].slice.call(document.querySelectorAll('.expos figure'));
+ ep.forEach(function(w,i){w.addEventListener('click',function(){works=ep;open(i)})});
 
  route();
 })();
@@ -100,4 +104,35 @@
  document.querySelectorAll('nav a,.logo').forEach(function(a){a.addEventListener('click',function(){set(false)})});
  document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
  window.addEventListener('resize',function(){if(window.innerWidth>820)set(false)});
+})();
+
+(function(){
+ var now=new Date();
+ document.querySelectorAll('.expo').forEach(function(e){
+  var s=new Date(e.dataset.start+'T00:00:00'),d=new Date(e.dataset.end+'T23:59:59');
+  e.classList.add(now<s?'is-soon':now>d?'is-past':'is-now');
+ });
+})();
+
+(function(){
+ var now=document.querySelector('.expo.is-now'),an=document.querySelector('.ann');
+ if(now&&an)an.hidden=false;
+ document.querySelectorAll('.strip').forEach(function(s){
+  var g=s.querySelector('.shots'),p=s.querySelector('.sp'),n=s.querySelector('.sn'),c=s.querySelector('.sc'),f=[].slice.call(g.children);
+  function upd(){
+   var m=g.scrollWidth-g.clientWidth;p.disabled=g.scrollLeft<=1;n.disabled=g.scrollLeft>=m-1;
+   var gl=g.getBoundingClientRect().left,b=0,bd=1e9;
+   f.forEach(function(x,i){var d=Math.abs(x.getBoundingClientRect().left-gl);if(d<bd){bd=d;b=i}});
+   if(g.scrollLeft>=m-1)b=f.length-1;
+   c.textContent=(b<9?'0':'')+(b+1)+' / '+(f.length<10?'0':'')+f.length;
+  }
+  function step(d){g.scrollBy({left:d*(f[0].offsetWidth*2+30),behavior:'smooth'})}
+  p.addEventListener('click',function(){step(-1)});n.addEventListener('click',function(){step(1)});
+  g.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);window.addEventListener('load',upd);
+  document.addEventListener('click',function(){setTimeout(upd,60)});upd();
+ });
+ var rv=[].slice.call(document.querySelectorAll('.rv'));
+ if(!('IntersectionObserver' in window)){rv.forEach(function(e){e.classList.add('in')});return}
+ var k=0,io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.style.setProperty('--d',(k++%4)*.09+'s');x.target.classList.add('in');io.unobserve(x.target)}});k=0},{threshold:.12});
+ rv.forEach(function(e){io.observe(e)});
 })();

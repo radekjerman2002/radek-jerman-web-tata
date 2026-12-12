@@ -34,6 +34,7 @@
  <button type="button" class="menu-btn" id="menubtn" aria-expanded="false" aria-controls="nav"><i aria-hidden="true"></i><span class="ml" data-cs="Menu" data-en="Menu">Menu</span><span class="mc" data-cs="Zavřít" data-en="Close">Close</span></button>
  <nav id="nav">
   <a href="#obrazy" data-cs="Obrazy" data-en="Works">Works</a>
+  <a href="#vystavy" data-cs="Výstavy" data-en="Exhibitions">Exhibitions</a>
   <a href="#o-mne" data-cs="O mně" data-en="About">About</a>
   <a href="#kontakt" data-cs="Kontakt" data-en="Contact">Contact</a>
   <div class="lang"><button data-l="cs" aria-pressed="true">CZ</button><button data-l="en" aria-pressed="false">EN</button></div>
@@ -43,6 +44,7 @@
 <!-- Works: add a photo to images/ and copy one whole <figure>. -->
  <div class="view" id="v-obrazy">
  <div class="title"><h1 data-cs="Obrazy" data-en="Works">Works</h1><p>Painting murals and portraits</p>
+  <a class="ann" href="#vystavy" hidden><i></i><span data-cs="Právě probíhá výstava · Malby v barvách emocí" data-en="Now on · Paintings in the Colours of Emotion">Now on · Paintings in the Colours of Emotion</span></a>
   <div class="arrows"><span class="count" id="gcount"></span><button type="button" id="gprev" aria-label="Previous"><svg viewBox="0 0 28 12" width="28" height="12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M27 6H1M6 1L1 6l5 5"/></svg></button><button type="button" id="gnext" aria-label="Next"><svg viewBox="0 0 28 12" width="28" height="12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M1 6h26M22 1l5 5-5 5"/></svg></button></div></div>
  <div class="gallery" tabindex="0" aria-label="Gallery">
   <figure class="work"><div class="frame"><img src="scent-of-havana.jpg" width="1133" height="1600" alt="Radek Jerman – Scent of Havana"></div><h3 data-cs="Vůně Havany" data-en="Scent of Havana">Scent of Havana</h3><span data-cs="Akrylové barvy · 50 × 70 cm" data-en="Acrylic paints · 50 × 70 cm">Acrylic paints · 50 × 70 cm</span></figure>
@@ -61,6 +63,70 @@
   <figure class="work"><div class="frame"><img src="a-look-in-colour-on-display.jpg" loading="lazy" decoding="async" width="652" height="907" alt="Radek Jerman – A Look in Colour – on display"></div><h3 data-cs="Pohled v barvách – na výstavě" data-en="A Look in Colour – on display">A Look in Colour – on display</h3><span data-cs="Akrylové barvy · 100 × 140 cm" data-en="Acrylic paints · 100 × 140 cm">Acrylic paints · 100 × 140 cm</span></figure>
   <figure class="work"><div class="frame"><img src="three-works.jpg" loading="lazy" decoding="async" width="1200" height="675" alt="Radek Jerman – Desire, A Look in Colour, Shaman"></div><h3 data-cs="Touha, Pohled v barvách, Šamanka" data-en="Desire, A Look in Colour, Shaman">Desire, A Look in Colour, Shaman</h3><span data-cs="Akrylové barvy" data-en="Acrylic paints">Acrylic paints</span></figure>
   <figure class="work"><div class="frame"><img src="shaman-and-a-look-in-colour.jpg" loading="lazy" decoding="async" width="676" height="1200" alt="Radek Jerman – Shaman and A Look in Colour"></div><h3 data-cs="Šamanka a Pohled v barvách" data-en="Shaman and A Look in Colour">Shaman and A Look in Colour</h3><span data-cs="Akrylové barvy" data-en="Acrylic paints">Acrylic paints</span></figure>
+ </div>
+ </div>
+<div class="view" id="v-vystavy">
+ <div class="title"><h1 data-cs="Výstavy" data-en="Exhibitions">Exhibitions</h1><p>Painting murals and portraits</p></div>
+ <div class="expos">
+  <!-- New exhibition: copy a whole <article class="expo"> above the old one. data-start/data-end (YYYY-MM-DD) switch the badge: Upcoming -> Now on -> Past. -->
+  <article class="expo" data-start="2026-12-01" data-end="2027-01-21">
+   <div class="poster"><figure class="rv"><img src="vystava-plakat.jpg" width="1061" height="1500" alt="Plakát výstavy Malby v barvách emocí"><h3 data-cs="Plakát výstavy" data-en="Exhibition poster">Exhibition poster</h3></figure></div>
+   <div class="what">
+    <div class="when"><span class="st st-soon" data-cs="Připravujeme" data-en="Upcoming">Upcoming</span><span class="st st-now"><i></i><span data-cs="Právě probíhá" data-en="Now on">Now on</span></span><span class="st st-past" data-cs="Proběhlo" data-en="Past">Past</span><b data-cs="1. 12. 2026 – 21. 1. 2027" data-en="1 Dec 2026 – 21 Jan 2027">1 Dec 2026 – 21 Jan 2027</b></div>
+    <h2 data-cs="Malby v barvách emocí" data-en="Paintings in the Colours of Emotion">Paintings in the Colours of Emotion</h2>
+    <p class="sub" data-cs="Společná výstava se Zdeňkem Frydrychem" data-en="Joint exhibition with Zdeněk Frydrych">Joint exhibition with Zdeněk Frydrych</p>
+    <p data-cs="Dva rozdílné výtvarné světy, které spojuje jedno téma: emoce. Zdeněk Frydrych se při malování nechává vést intuicí a rozpoložením, Radek Jerman pracuje s výraznou barevností a osobitým pojetím portrétů osobností, které ho oslovily. Vystavená díla záměrně nemají názvy a osobnosti na portrétech návštěvníci jistě sami poznají. Vybrané obrazy Radka Jermana jsou k prodeji." data-en="Two different artistic worlds united by a single theme: emotion. Zdeněk Frydrych lets intuition and mood guide his painting, while Radek Jerman works with vivid colour and his own take on portraits of personalities who inspired him. The works are deliberately untitled, and visitors will surely recognise the personalities in the portraits for themselves. Selected paintings by Radek Jerman are for sale.">Two different artistic worlds united by a single theme: emotion. Zdeněk Frydrych lets intuition and mood guide his painting, while Radek Jerman works with vivid colour and his own take on portraits of personalities who inspired him. The works are deliberately untitled, and visitors will surely recognise the personalities in the portraits for themselves. Selected paintings by Radek Jerman are for sale.</p>
+    <dl>
+     <div><dt data-cs="Místo" data-en="Venue">Venue</dt><dd data-cs="Eurocentrum – horní a dolní foyer, Jiráskova 4898/9, Jablonec nad Nisou" data-en="Eurocentrum – upper and lower foyer, Jiráskova 4898/9, Jablonec nad Nisou">Eurocentrum – upper and lower foyer, Jiráskova 4898/9, Jablonec nad Nisou</dd></div>
+     <div><dt data-cs="Vernisáž" data-en="Opening">Opening</dt><dd data-cs="3. 12. 2026 v 17:00" data-en="3 Dec 2026, 5 pm">3 Dec 2026, 5 pm</dd></div>
+     <div><dt data-cs="Otevřeno" data-en="Open">Open</dt><dd data-cs="ve všední dny 7:00–18:00" data-en="weekdays 7 am – 6 pm">weekdays 7 am – 6 pm</dd></div>
+     <div><dt data-cs="Vstup" data-en="Entry">Entry</dt><dd data-cs="zdarma" data-en="free">free</dd></div>
+    </dl>
+    <p class="links"><a href="https://www.kulturajablonec.cz/akce/malby-v-barvach-emoci/" target="_blank" rel="noopener" data-cs="Více na Kultura Jablonec →" data-en="More at Kultura Jablonec →">More at Kultura Jablonec →</a></p>
+   </div>
+  </article>
+  <section class="strip" aria-label="Exhibition views">
+   <div class="strip-h"><h3 data-cs="Pohledy do výstavy" data-en="Exhibition views">Exhibition views</h3><span class="sc"></span><span class="sa"><button type="button" class="sp" aria-label="Previous">←</button><button type="button" class="sn" aria-label="Next">→</button></span></div>
+    <div class="shots" tabindex="0">
+     <figure class="rv"><img src="vystava-pohled-1.jpg" loading="lazy" decoding="async" width="1125" height="1500" alt="Radek Jerman – exhibition views"><h3 data-cs="Pohled do výstavy" data-en="Exhibition view">Exhibition view</h3></figure>
+     <figure class="rv"><img src="vystava-pohled-2.jpg" loading="lazy" decoding="async" width="1125" height="1500" alt="Radek Jerman – exhibition views"><h3 data-cs="Pohled do výstavy" data-en="Exhibition view">Exhibition view</h3></figure>
+     <figure class="rv"><img src="vystava-pohled-3.jpg" loading="lazy" decoding="async" width="1500" height="1125" alt="Radek Jerman – exhibition views"><h3 data-cs="Pohled do výstavy" data-en="Exhibition view">Exhibition view</h3></figure>
+     <figure class="rv"><img src="vystava-pohled-4.jpg" loading="lazy" decoding="async" width="1500" height="1125" alt="Radek Jerman – exhibition views"><h3 data-cs="Pohled do výstavy" data-en="Exhibition view">Exhibition view</h3></figure>
+     <figure class="rv"><img src="vystava-pohled-5.jpg" loading="lazy" decoding="async" width="1125" height="1500" alt="Radek Jerman – exhibition views"><h3 data-cs="Pohled do výstavy" data-en="Exhibition view">Exhibition view</h3></figure>
+     <figure class="rv"><img src="vystava-pohled-6.jpg" loading="lazy" decoding="async" width="510" height="762" alt="Radek Jerman – exhibition views"><h3 data-cs="Pohled do výstavy" data-en="Exhibition view">Exhibition view</h3></figure>
+     <figure class="rv"><img src="vystava-pohled-7.jpg" loading="lazy" decoding="async" width="788" height="1311" alt="Radek Jerman – exhibition views"><h3 data-cs="Pohled do výstavy" data-en="Exhibition view">Exhibition view</h3></figure>
+     <figure class="rv"><img src="vystava-pohled-8.jpg" loading="lazy" decoding="async" width="1125" height="1500" alt="Radek Jerman – exhibition views"><h3 data-cs="Pohled do výstavy" data-en="Exhibition view">Exhibition view</h3></figure>
+    </div>
+  </section>
+  <section class="strip" aria-label="Opening night">
+   <div class="strip-h"><h3 data-cs="Vernisáž" data-en="Opening night">Opening night</h3><span class="sc"></span><span class="sa"><button type="button" class="sp" aria-label="Previous">←</button><button type="button" class="sn" aria-label="Next">→</button></span></div>
+    <div class="shots" tabindex="0">
+     <figure class="rv"><img src="vystava-vernisaz.jpg" loading="lazy" decoding="async" width="1125" height="1500" alt="Radek Jerman – opening night"><h3 data-cs="Vernisáž, 3. 12. 2026" data-en="Opening night, 3 Dec 2026">Opening night, 3 Dec 2026</h3></figure>
+     <figure class="rv"><img src="vystava-vernisaz-2.jpg" loading="lazy" decoding="async" width="1042" height="1500" alt="Radek Jerman – opening night"><h3 data-cs="Vernisáž, 3. 12. 2026" data-en="Opening night, 3 Dec 2026">Opening night, 3 Dec 2026</h3></figure>
+     <figure class="rv"><img src="vystava-vernisaz-3.jpg" loading="lazy" decoding="async" width="1125" height="1500" alt="Radek Jerman – opening night"><h3 data-cs="Vernisáž, 3. 12. 2026" data-en="Opening night, 3 Dec 2026">Opening night, 3 Dec 2026</h3></figure>
+     <figure class="rv"><img src="vystava-vernisaz-4.jpg" loading="lazy" decoding="async" width="1006" height="1500" alt="Radek Jerman – opening night"><h3 data-cs="Vernisáž, 3. 12. 2026" data-en="Opening night, 3 Dec 2026">Opening night, 3 Dec 2026</h3></figure>
+     <figure class="rv"><img src="vystava-vernisaz-5.jpg" loading="lazy" decoding="async" width="973" height="1404" alt="Radek Jerman – opening night"><h3 data-cs="Vernisáž, 3. 12. 2026" data-en="Opening night, 3 Dec 2026">Opening night, 3 Dec 2026</h3></figure>
+     <figure class="rv"><img src="vystava-vernisaz-6.jpg" loading="lazy" decoding="async" width="974" height="1500" alt="Radek Jerman – opening night"><h3 data-cs="Vernisáž, 3. 12. 2026" data-en="Opening night, 3 Dec 2026">Opening night, 3 Dec 2026</h3></figure>
+     <figure class="rv"><img src="vystava-vernisaz-7.jpg" loading="lazy" decoding="async" width="1009" height="1500" alt="Radek Jerman – opening night"><h3 data-cs="Vernisáž, 3. 12. 2026" data-en="Opening night, 3 Dec 2026">Opening night, 3 Dec 2026</h3></figure>
+     <figure class="rv"><img src="vystava-vernisaz-8.jpg" loading="lazy" decoding="async" width="1125" height="1500" alt="Radek Jerman – opening night"><h3 data-cs="Vernisáž, 3. 12. 2026" data-en="Opening night, 3 Dec 2026">Opening night, 3 Dec 2026</h3></figure>
+     <figure class="rv"><img src="vystava-vernisaz-9.jpg" loading="lazy" decoding="async" width="1056" height="1500" alt="Radek Jerman – opening night"><h3 data-cs="Vernisáž, 3. 12. 2026" data-en="Opening night, 3 Dec 2026">Opening night, 3 Dec 2026</h3></figure>
+     <figure class="rv"><img src="vystava-vernisaz-10.jpg" loading="lazy" decoding="async" width="882" height="1500" alt="Radek Jerman – opening night"><h3 data-cs="Vernisáž, 3. 12. 2026" data-en="Opening night, 3 Dec 2026">Opening night, 3 Dec 2026</h3></figure>
+    </div>
+  </section>
+  <section class="strip" aria-label="Paintings">
+   <div class="strip-h"><h3 data-cs="Obrazy" data-en="Paintings">Paintings</h3><span class="sc"></span><span class="sa"><button type="button" class="sp" aria-label="Previous">←</button><button type="button" class="sn" aria-label="Next">→</button></span></div>
+    <div class="shots" tabindex="0">
+     <figure class="rv"><img src="vystava-obraz-1.jpg" loading="lazy" decoding="async" width="1115" height="1500" alt="Radek Jerman – paintings"><h3 data-cs="Bez názvu · Akrylové barvy" data-en="Untitled · Acrylic paints">Untitled · Acrylic paints</h3></figure>
+     <figure class="rv"><img src="vystava-obraz-2.jpg" loading="lazy" decoding="async" width="1084" height="1500" alt="Radek Jerman – paintings"><h3 data-cs="Bez názvu · Akrylové barvy" data-en="Untitled · Acrylic paints">Untitled · Acrylic paints</h3></figure>
+     <figure class="rv"><img src="vystava-obraz-3.jpg" loading="lazy" decoding="async" width="1102" height="1500" alt="Radek Jerman – paintings"><h3 data-cs="Bez názvu · Akrylové barvy" data-en="Untitled · Acrylic paints">Untitled · Acrylic paints</h3></figure>
+     <figure class="rv"><img src="vystava-obraz-4.jpg" loading="lazy" decoding="async" width="758" height="1500" alt="Radek Jerman – paintings"><h3 data-cs="Bez názvu · Akrylové barvy" data-en="Untitled · Acrylic paints">Untitled · Acrylic paints</h3></figure>
+     <figure class="rv"><img src="vystava-obraz-5.jpg" loading="lazy" decoding="async" width="1124" height="1500" alt="Radek Jerman – paintings"><h3 data-cs="Bez názvu · Akrylové barvy" data-en="Untitled · Acrylic paints">Untitled · Acrylic paints</h3></figure>
+     <figure class="rv"><img src="vystava-obraz-6.jpg" loading="lazy" decoding="async" width="1125" height="1500" alt="Radek Jerman – paintings"><h3 data-cs="Bez názvu · Akrylové barvy" data-en="Untitled · Acrylic paints">Untitled · Acrylic paints</h3></figure>
+     <figure class="rv"><img src="vystava-obraz-7.jpg" loading="lazy" decoding="async" width="1125" height="1500" alt="Radek Jerman – paintings"><h3 data-cs="Bez názvu · Akrylové barvy" data-en="Untitled · Acrylic paints">Untitled · Acrylic paints</h3></figure>
+     <figure class="rv"><img src="vystava-obraz-8.jpg" loading="lazy" decoding="async" width="1063" height="1500" alt="Radek Jerman – paintings"><h3 data-cs="Bez názvu · Akrylové barvy" data-en="Untitled · Acrylic paints">Untitled · Acrylic paints</h3></figure>
+     <figure class="rv"><img src="vystava-obraz-9.jpg" loading="lazy" decoding="async" width="1053" height="1500" alt="Radek Jerman – paintings"><h3 data-cs="Bez názvu · Akrylové barvy" data-en="Untitled · Acrylic paints">Untitled · Acrylic paints</h3></figure>
+    </div>
+  </section>
  </div>
  </div>
  <div class="view" id="v-o-mne">
