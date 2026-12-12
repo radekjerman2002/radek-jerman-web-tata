@@ -481,3 +481,6 @@ body[data-page^="vystava-"] .logo .photo{display:none}
  .xall{font-size:17px;margin-top:48px}
 }
 @media(max-width:480px){.mason{column-count:2}}
+
+/* contact block follows the gallery directly */
+@media(max-width:820px){#formular{border-top:1px solid var(--line)}}
